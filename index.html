@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#131314" />
+  <title>REN Tech | Nuestras redes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --dark: #131314;
+      --azul-profundo: #1826bc;
+      --azul-medio: #1568cf;
+      --azul-claro: #0580e7;
+      --light: #f7f8f9;
+      --texto: #f7f8f9;
+      --muted: #9aa6bb;
+      --borde: rgba(247, 248, 249, .09);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vh, 32px) 20px;
+      overflow-x: hidden;
+      background: var(--dark);
+      color: var(--texto);
+      font-family: "Sora", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ---------- Fondo ambiental ---------- */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(70% 55% at 50% -12%, rgba(24, 38, 188, .48), transparent 70%),
+        radial-gradient(55% 45% at 103% 102%, rgba(5, 128, 231, .24), transparent 72%),
+        radial-gradient(50% 42% at -8% 88%, rgba(24, 38, 188, .22), transparent 72%);
+    }
+
+    .bg::before {
+      content: "";
+      position: absolute;
+      top: -24vmax;
+      left: 50%;
+      width: 52vmax;
+      height: 52vmax;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(21, 104, 207, .30), transparent 62%);
+      filter: blur(28px);
+      animation: flotar 18s ease-in-out infinite alternate;
+    }
+
+    .bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(247, 248, 249, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(247, 248, 249, .035) 1px, transparent 1px);
+      background-size: 46px 46px;
+      -webkit-mask-image: radial-gradient(58% 55% at 50% 42%, #000 10%, transparent 82%);
+      mask-image: radial-gradient(58% 55% at 50% 42%, #000 10%, transparent 82%);
+    }
+
+    @keyframes flotar {
+      from { transform: translateX(-50%) translateY(0) scale(1); }
+      to   { transform: translateX(-50%) translateY(4vmax) scale(1.08); }
+    }
+
+    /* ---------- Contenedor ---------- */
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(16px, 3.2vh, 28px);
+      width: min(100%, 420px);
+    }
+
+    /* ---------- Marca ---------- */
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(6px, 1.2vh, 10px);
+      text-align: center;
+    }
+
+    .brand__mark-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: clamp(60px, 10vh, 88px);
+      aspect-ratio: 1;
+    }
+
+    .brand__mark-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -28%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(5, 128, 231, .38), transparent 65%);
+      filter: blur(8px);
+    }
+
+    .brand__mark {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: lighten; /* oculta el fondo negro del PNG */
+    }
+
+    .brand__name {
+      padding-left: .16em;
+      font-size: clamp(26px, 4.4vh, 34px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .brand__name span {
+      background: linear-gradient(100deg, var(--azul-claro), #37c9ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand__tagline {
+      font-size: clamp(9.5px, 1.5vh, 11.5px);
+      font-weight: 400;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- Enlaces ---------- */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.5vh, 13px);
+      width: 100%;
+    }
+
+    .link {
+      --accent: var(--azul-claro);
+      --accent-soft: rgba(5, 128, 231, .20);
+      --icon-bg: linear-gradient(145deg, #0580e7, #1568cf);
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.6vh, 14px);
+      padding: clamp(10px, 1.65vh, 15px) clamp(12px, 1.8vh, 16px);
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(247, 248, 249, .055), rgba(247, 248, 249, .025));
+      color: inherit;
+      text-decoration: none;
+      transition:
+        transform .28s cubic-bezier(.2, .7, .3, 1),
+        border-color .28s ease,
+        box-shadow .28s ease,
+        background .28s ease;
+      animation: subir .6s cubic-bezier(.2, .7, .3, 1) both;
+      animation-delay: calc(.12s + var(--i) * .07s);
+    }
+
+    .link:nth-child(1) { --i: 0; }
+    .link:nth-child(2) { --i: 1; }
+    .link:nth-child(3) { --i: 2; }
+    .link:nth-child(4) { --i: 3; }
+    .link:nth-child(5) { --i: 4; }
+
+    @keyframes subir {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* halo estático a la izquierda */
+    .link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 160% at 0% 50%, var(--accent-soft), transparent 58%);
+      opacity: 0;
+      transition: opacity .28s ease;
+    }
+
+    /* halo que sigue al cursor */
+    .link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 72%);
+      opacity: 0;
+      transition: opacity .28s ease;
+    }
+
+    .link__icon {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: clamp(38px, 5.4vh, 46px);
+      aspect-ratio: 1;
+      border-radius: 13px;
+      background: var(--icon-bg);
+      color: #fff;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .22),
+        0 7px 18px -8px var(--accent);
+    }
+
+    .link__icon svg {
+      width: 54%;
+      height: 54%;
+      display: block;
+    }
+
+    .link__text {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link__name {
+      font-size: clamp(14px, 2vh, 16px);
+      font-weight: 600;
+      letter-spacing: .01em;
+      line-height: 1.25;
+    }
+
+    .link__handle {
+      overflow: hidden;
+      font-size: clamp(10.5px, 1.55vh, 12px);
+      font-weight: 400;
+      letter-spacing: .02em;
+      color: var(--muted);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .link__arrow {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      opacity: .55;
+      transition: transform .28s ease, color .28s ease, opacity .28s ease;
+    }
+
+    .link__arrow svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ---------- Colores por plataforma ---------- */
+    .link--instagram {
+      --accent: #d62976;
+      --accent-soft: rgba(214, 41, 118, .18);
+      --icon-bg: linear-gradient(135deg, #feda75 0%, #fa7e1e 22%, #d62976 52%, #962fbf 76%, #4f5bd5 100%);
+    }
+
+    .link--tiktok {
+      --accent: #25f4ee;
+      --accent-soft: rgba(37, 244, 238, .12);
+      --icon-bg: linear-gradient(135deg, #101013, #26262b);
+    }
+
+    .link--tiktok .link__icon {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .16),
+        -2px 0 0 -1px rgba(254, 44, 85, .75),
+        2px 0 0 -1px rgba(37, 244, 238, .75),
+        0 7px 20px -8px rgba(37, 244, 238, .55);
+    }
+
+    .link--facebook {
+      --accent: #1877f2;
+      --accent-soft: rgba(24, 119, 242, .20);
+      --icon-bg: linear-gradient(145deg, #2f8bff, #0b5ed7);
+    }
+
+    .link--linkedin {
+      --accent: #0a66c2;
+      --accent-soft: rgba(10, 102, 194, .22);
+      --icon-bg: linear-gradient(145deg, #1089f0, #0a5aa8);
+    }
+
+    .link--youtube {
+      --accent: #ff0033;
+      --accent-soft: rgba(255, 0, 51, .18);
+      --icon-bg: linear-gradient(145deg, #ff5151, #e00026);
+    }
+
+    /* ---------- Interacción ---------- */
+    @media (hover: hover) {
+      .link:hover {
+        transform: translateY(-2px);
+        border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+        background: linear-gradient(180deg, rgba(247, 248, 249, .075), rgba(247, 248, 249, .035));
+        box-shadow: 0 18px 34px -22px var(--accent);
+      }
+
+      .link:hover::before,
+      .link:hover::after {
+        opacity: 1;
+      }
+
+      .link:hover .link__arrow {
+        transform: translateX(3px);
+        color: var(--accent);
+        opacity: 1;
+      }
+    }
+
+    .link:active {
+      transform: scale(.985);
+      transition-duration: .1s;
+    }
+
+    .link:focus-visible {
+      outline: 2px solid #37c9ff;
+      outline-offset: 3px;
+    }
+
+    /* ---------- Pantallas bajas (landscape / celulares pequeños) ---------- */
+    @media (max-height: 600px) {
+      body {
+        padding-block: 10px;
+      }
+
+      .page {
+        gap: 10px;
+      }
+
+      .brand {
+        flex-direction: row;
+        justify-content: center;
+        gap: 10px;
+        text-align: left;
+      }
+
+      .brand__mark-wrap {
+        width: 46px;
+      }
+
+      .brand__name {
+        font-size: 22px;
+      }
+
+      .brand__tagline {
+        display: none;
+      }
+
+      .link {
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 13px;
+      }
+
+      .link__icon {
+        width: 34px;
+        border-radius: 10px;
+      }
+
+      .link__name {
+        font-size: 13.5px;
+      }
+
+      .link__handle {
+        font-size: 10.5px;
+      }
+
+      .links {
+        gap: 7px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="brand">
+      <div class="brand__mark-wrap">
+        <img class="brand__mark" src="7.png" alt="REN Tech" />
+      </div>
+      <h1 class="brand__name">REN <span>Tech</span></h1>
+      <p class="brand__tagline">IA · Software · Automatizaciones</p>
+    </header>
+
+    <nav class="links" aria-label="Nuestras redes sociales">
+      <a class="link link--instagram" href="https://www.instagram.com/ren.tech.1/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: ren.tech.1">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5.5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="link__text">
+          <span class="link__name">Instagram</span>
+          <span class="link__handle">@ren.tech.1</span>
+        </span>
+        <span class="link__arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </span>
+      </a>
+
+      <a class="link link--tiktok" href="https://www.tiktok.com/@ren.tech4" target="_blank" rel="noopener noreferrer" aria-label="TikTok: ren.tech4">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16.6 5.82A4.28 4.28 0 0 1 15.56 3h-3.2v12.6a2.6 2.6 0 1 1-1.84-2.49V9.8a5.75 5.75 0 1 0 5.04 5.7V9.01a7.35 7.35 0 0 0 4.29 1.37V7.2a4.3 4.3 0 0 1-3.25-1.38z" />
+          </svg>
+        </span>
+        <span class="link__text">
+          <span class="link__name">TikTok</span>
+          <span class="link__handle">@ren.tech4</span>
+        </span>
+        <span class="link__arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </span>
+      </a>
+
+      <a class="link link--facebook" href="https://www.facebook.com/RenTech25" target="_blank" rel="noopener noreferrer" aria-label="Facebook: RenTech25">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z" />
+          </svg>
+        </span>
+        <span class="link__text">
+          <span class="link__name">Facebook</span>
+          <span class="link__handle">/RenTech25</span>
+        </span>
+        <span class="link__arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </span>
+      </a>
+
+      <a class="link link--linkedin" href="https://co.linkedin.com/company/ren-tech-putumayo" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: REN Tech Putumayo">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.26 2.37 4.26 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z" />
+          </svg>
+        </span>
+        <span class="link__text">
+          <span class="link__name">LinkedIn</span>
+          <span class="link__handle">ren-tech-putumayo</span>
+        </span>
+        <span class="link__arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </span>
+      </a>
+
+      <a class="link link--youtube" href="https://www.youtube.com/channel/UCg_C0uDOWc6gAWbryMstjSQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube: REN Tech">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z" />
+          </svg>
+        </span>
+        <span class="link__text">
+          <span class="link__name">YouTube</span>
+          <span class="link__handle">REN Tech</span>
+        </span>
+        <span class="link__arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </span>
+      </a>
+    </nav>
+  </main>
+
+  <script>
+    // Halo que sigue al cursor dentro de cada tarjeta (solo punteros finos)
+    document.querySelectorAll('.link').forEach(function (link) {
+      link.addEventListener('pointermove', function (event) {
+        if (event.pointerType === 'touch') return;
+        var rect = link.getBoundingClientRect();
+        link.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
+        link.style.setProperty('--my', (event.clientY - rect.top) + 'px');
+      });
+
+      link.addEventListener('pointerleave', function () {
+        link.style.removeProperty('--mx');
+        link.style.removeProperty('--my');
+      });
+    });
+  </script>
+</body>
+</html>
